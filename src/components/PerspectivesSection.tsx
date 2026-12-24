@@ -1,6 +1,4 @@
-import { useState } from 'react';
 import { ShieldCheck, Users, Eye } from 'lucide-react';
-import { SCALE_MODELS, type ScaleModel } from '../data/proposalData';
 
 const VIEWPOINTS = [
   {
@@ -27,10 +25,6 @@ const VIEWPOINTS = [
 ];
 
 export function PerspectivesSection() {
-  const [selectedId, setSelectedId] = useState<ScaleModel['id']>('standard');
-  const activeModel =
-    SCALE_MODELS.find((m) => m.id === selectedId) ?? SCALE_MODELS[1];
-
   return (
     <section
       id="perspectives"
@@ -77,104 +71,6 @@ export function PerspectivesSection() {
               </div>
             );
           })}
-        </div>
-
-        {/* Reference Scale Models (one-click switch only, zero user input required) */}
-        <div className="mt-14 pt-10 border-t border-[#E2E8F0]">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
-            <div>
-              <h3 className="text-[16px] font-semibold text-[#1E293B]">
-                参考規模別イメージ（切替で比較）
-              </h3>
-              <p className="mt-1 text-[13px] text-[#64748B]">
-                実際の件数はこれからお伺いする前提で、一般的な目安パターンを並べております。
-              </p>
-            </div>
-
-            <div
-              role="tablist"
-              aria-label="参考規模の切替"
-              className="inline-flex items-center p-1 bg-[#F1F5F9] rounded-lg self-start sm:self-auto"
-            >
-              {SCALE_MODELS.map((model) => {
-                const isActive = model.id === selectedId;
-                return (
-                  <button
-                    key={model.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setSelectedId(model.id)}
-                    className={`px-3 py-1.5 text-[12px] font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4E89]/40 ${
-                      isActive
-                        ? 'bg-white text-[#1D4E89] shadow-sm'
-                        : 'text-[#475569] hover:text-[#1E293B]'
-                    }`}
-                  >
-                    {model.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div
-            key={activeModel.id}
-            className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg overflow-hidden animate-soft-fade-in"
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0] bg-[#F8FAFC] border-b border-[#E2E8F0]">
-              <div className="px-5 py-4">
-                <p className="text-[11px] font-medium text-[#64748B] mb-1">
-                  随時請求書 件数目安
-                </p>
-                <p className="text-[17px] font-semibold text-[#1E293B] tabular-nums">
-                  {activeModel.invoiceVolume}
-                </p>
-              </div>
-              <div className="px-5 py-4">
-                <p className="text-[11px] font-medium text-[#64748B] mb-1">
-                  協力業者数 目安（10日締め）
-                </p>
-                <p className="text-[17px] font-semibold text-[#1E293B] tabular-nums">
-                  {activeModel.vendorCount}
-                </p>
-              </div>
-              <div className="px-5 py-4">
-                <p className="text-[11px] font-medium text-[#64748B] mb-1">
-                  処分場明細 行数目安
-                </p>
-                <p className="text-[17px] font-semibold text-[#1E293B] tabular-nums">
-                  {activeModel.disposalLines}
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#E2E8F0]">
-              <div className="p-5">
-                <p className="text-[11.5px] font-semibold text-[#64748B] mb-2">
-                  従来の主な手作業箇所
-                </p>
-                <p className="text-[13.5px] text-[#334155] leading-[1.8]">
-                  {activeModel.traditionalFocus}
-                </p>
-              </div>
-              <div className="p-5">
-                <p className="text-[11.5px] font-semibold text-[#047857] mb-2">
-                  見直し後に人が担う確認範囲
-                </p>
-                <p className="text-[13.5px] text-[#334155] leading-[1.8]">
-                  {activeModel.futureFocus}
-                </p>
-              </div>
-            </div>
-
-            <div className="px-5 py-3 bg-[#F8FAFC] border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] text-[#64748B]">
-              <span>{activeModel.note}</span>
-              <span className="shrink-0 text-[#475569]">
-                ※一般的な参考目安（実件数確認後に精緻化）
-              </span>
-            </div>
-          </div>
         </div>
       </div>
     </section>

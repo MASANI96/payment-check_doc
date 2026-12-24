@@ -13,13 +13,13 @@ const SHARED_FOUNDATIONS = [
   },
   {
     icon: Landmark,
-    label: '振込予約準備（IB）',
-    sub: '承認済データの集約・確認',
+    label: '振込準備（全銀データ出力）',
+    sub: '承認済データからIB用データを自動出力',
   },
   {
     icon: RefreshCw,
-    label: 'freee会計連携',
-    sub: '確定データのみを整理して連携',
+    label: 'freee会計 API連携',
+    sub: 'ファイルボックス格納・取引登録をボタン1つで連携',
   },
   {
     icon: FolderArchive,
@@ -68,7 +68,7 @@ export function IntegrationSection() {
                 随時請求書チェック
               </p>
               <p className="mt-1.5 text-[12.5px] text-[#475569] leading-relaxed">
-                メール自動取込・重複確認・複数現場コメント整形・保険資料添付チェック・投入前確認
+                メール転送漏れのAI検知・重複AIチェック・ファイルボックスAPI自動格納・承認ステータス一覧・複数現場コメント整形・投入前確認
               </p>
             </div>
 
@@ -83,7 +83,7 @@ export function IntegrationSection() {
                 10日締め支払処理
               </p>
               <p className="mt-1.5 text-[12.5px] text-[#475569] leading-relaxed">
-                サラ紙×請求書の自動照合・社判判定・処分場相殺の自動集計・自動ハイライト出力・送付管理
+                サラ紙×請求書の自動照合・Excel不要の明細アプリ化・処分場相殺の自動集計・一括PDF出力・クラウドFAX送信・締切超過管理
               </p>
             </div>
           </div>

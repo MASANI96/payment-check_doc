@@ -1,6 +1,8 @@
 import { DemoRework } from './DemoRework';
 import { DemoReconciliation } from './DemoReconciliation';
 import { DemoDisposalMarker } from './DemoDisposalMarker';
+import { DemoInvoiceAiList } from './DemoInvoiceAiList';
+import { DemoClosingExport } from './DemoClosingExport';
 
 export function BeforeAfterSection() {
   return (
@@ -25,6 +27,8 @@ export function BeforeAfterSection() {
           <DemoRework />
           <DemoReconciliation />
           <DemoDisposalMarker />
+          <DemoInvoiceAiList />
+          <DemoClosingExport />
         </div>
       </div>
     </section>
